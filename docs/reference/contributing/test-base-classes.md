@@ -1,6 +1,6 @@
 # Test base classes
 
-Every schema test class extends one of three abstract base classes in `tests/Schemas/`. The base class holds the tests that every schema of its kind must pass, and it asks the subclass for the few values it needs through abstract hooks. A new schema extends the matching base so that it inherits those tests. The steps to create the test class of a new schema are part of the recipe in [extending.md](extending.md).
+Every schema test class extends one of three abstract base classes in `tests/Schemas/`. The base class holds the tests that every schema of its kind must pass, and it asks the subclass for the few values it needs through abstract hooks. A new schema extends the matching base so that it inherits those tests. The steps to create the test class of a new schema are in [How to create a schema](../../how-to/contributing/create-a-schema.md).
 
 ## `BaseSchemaTestCase`
 

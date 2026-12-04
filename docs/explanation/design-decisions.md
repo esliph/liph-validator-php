@@ -1,6 +1,6 @@
 # Design decisions and their costs
 
-This page records the choices that shape how the library behaves, the alternative each one gave up, and what each one costs. When a cost has a benchmark, the page names it. It gives no numbers: the benchmarks run in a container without opcache or JIT, and their results compare only inside one session. To measure a change, see [tooling.md](tooling.md).
+This page records the choices that shape how the library behaves, the alternative each one gave up, and what each one costs. When a cost has a benchmark, the page names it. It gives no numbers: the benchmarks run in a container without opcache or JIT, and their results compare only inside one session. To measure a change, see [How to compare benchmarks](../how-to/contributing/compare-benchmarks.md).
 
 ## Schemas are immutable
 
@@ -84,7 +84,7 @@ echo json_encode(V::union(V::int()->coerce(), V::string())->parse('')), "\n"; //
 
 ## `strip` is the default for unknown keys
 
-`ObjectSchema` ignores the keys that are not in its shape and leaves them out of the output. The four modes (`strip`, `strict`, `passthrough`, `catchall`) are described in [schemas.md](schemas.md). The default is the one that cannot leak input: the result holds the fields the schema declared and nothing else, so a caller that passes the result onward does not pass along keys it did not validate.
+`ObjectSchema` ignores the keys that are not in its shape and leaves them out of the output. The four modes (`strip`, `strict`, `passthrough`, `catchall`) are listed in the [schema reference](../reference/schemas.md#vobject). The default is the one that cannot leak input: the result holds the fields the schema declared and nothing else, so a caller that passes the result onward does not pass along keys it did not validate.
 
 **Cost.** The object schema always reads the input with `get_object_vars`, and `strip` has to compare the keys with the shape. The other modes pay for the extra keys they copy, check or parse. `ObjectKeysBench` measures the default mode, `passthrough` and the case of an absent optional field.
 
@@ -96,5 +96,5 @@ The children of an object and the elements of an array are all parsed, even afte
 
 ## Related pages
 
-- The steps that decide when each kind of failure happens: [parse-pipeline.md](parse-pipeline.md).
-- How an issue is created: [errors.md](errors.md).
+- The steps that decide when each kind of failure happens: [The parse pipeline](parse-pipeline.md).
+- How an issue is created: [The error model](error-model.md).

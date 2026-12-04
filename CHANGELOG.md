@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+
+- The documentation is reorganized into tutorials, how-to guides, reference and explanation under `docs/`, replacing `docs/guide/` and `docs/architecture/`. The reference now lists default messages, message closure parameters and the methods of `ValidatorException`.
+
 ## [0.1.0] - 2026-11-23
 
 ### Added

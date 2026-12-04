@@ -1,4 +1,4 @@
-# Tooling reference
+# Tooling
 
 Everything runs in Docker through the `Makefile`. PHP and Composer are not expected on the host. Extra arguments go in the variable `ARGS`. Every entry below has the same fields: what runs in the container, how `ARGS` is used, and an example. The heading is the command.
 
@@ -64,32 +64,10 @@ PHPStan runs at level 8 over `src`, `tests` and `benchmarks`. `phpstan.neon` set
 
 The subjects are the classes `benchmarks/*Bench.php`, in the namespace `Esliph\Validator\Benchmarks\`. `phpbench.json` sets the bootstrap, the path and the repetitions. Tagged runs are stored in `cache/phpbench`, which is local to the machine, and compared with `--ref=<tag>`. Composer's process timeout is disabled for the bench script.
 
-### Measuring another version of `src/`
+### `BENCH_SRC`
 
-`benchmarks/bootstrap.php` reads the variable `BENCH_SRC`. When it points at a directory, the library classes load from that directory instead of `src/`, so the same benchmarks measure another version of the library without touching the working tree.
+`benchmarks/bootstrap.php` reads the variable `BENCH_SRC`. When it names a directory, the library classes load from that directory instead of `src/`. A class missing from that directory is an error; there is no fallback to `src/`. The steps to compare two versions are in [How to compare benchmarks](../../how-to/contributing/compare-benchmarks.md).
 
-To compare your change with the previous commit, in one sitting:
+### Environment
 
-1. Export the `src/` of that commit (`<sha>` is the commit you compare with, for example `HEAD` before you commit your change):
-
-```sh
-mkdir -p cache/bench/<sha> && git archive <sha> src | tar -x -C cache/bench/<sha>
-```
-
-2. Run the benchmarks on the old copy and save the run under a tag:
-
-```sh
-make bench BENCH_SRC=cache/bench/<sha>/src ARGS="--tag=base"
-```
-
-3. Run the same benchmarks on the working tree (no `BENCH_SRC`) and compare with the tag. `--filter` takes the name of a benchmark class from `benchmarks/`, such as `UnionMemberFailureBench`:
-
-```sh
-make bench ARGS="--ref=base"
-```
-
-A class that is missing from `BENCH_SRC` is an error, never a fallback to `src/`: a fallback would measure a mix of two versions.
-
-### Reading the numbers
-
-The container has no opcache and no JIT. The numbers are comparable only inside the same session, so compare a baseline and a change in one sitting.
+The container has no opcache and no JIT. Numbers are comparable only between runs of the same session.
